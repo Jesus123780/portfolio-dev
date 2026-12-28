@@ -1,0 +1,19 @@
+---
+const SKILLS = [
+  { name: "Backend", items: "Node.js, TypeScript, Go (Golang), Express, REST, GraphQL, WebSockets" },
+  { name: "Frontend", items: "React, Next.js, JavaScript, TypeScript, CSS Modules, Storybook, React Query" },
+  { name: "Datos y pruebas", items: "PostgreSQL, MySQL, MongoDB, SQLite, Jest, Cypress" },
+  { name: "Infraestructura", items: "AWS (EC2, Lambda, RDS, S3), Docker, GitHub Actions, GitLab CI, Grafana" },
+]
+---
+
+<dl class="flex flex-col gap-y-4">
+  {
+    SKILLS.map(({ name, items }) => (
+      <div>
+        <dt class="text-lg font-semibold text-yellow-800 dark:text-yellow-200">{name}</dt>
+        <dd class="dark:text-gray-200 text-pretty">{items}</dd>
+      </div>
+    ))
+  }
+</dl>

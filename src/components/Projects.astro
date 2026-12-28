@@ -89,7 +89,7 @@ const TAGS = {
     icon: SQL,
   },
   Typescript: {
-    name: "Typescript",
+    name: "TypeScript",
     class: "bg-[#003159] text-white",
     icon: Typescript,
   },
@@ -99,7 +99,7 @@ const TAGS = {
     icon: Vue,
   },
   Javascript: {
-    name: "Javascript",
+    name: "JavaScript",
     class: "bg-[#003159] text-white",
     icon: Javascript,
   },
@@ -139,7 +139,7 @@ const TAGS = {
     icon: React,
   },
   REACT_QUERY: {
-    name: "React QUERY",
+    name: "React Query",
     class: "bg-[#003159] text-white",
     icon: ReactQ,
   },
@@ -149,7 +149,7 @@ const TAGS = {
     icon: Storybook,
   },
   FIGMA: {
-    name: "FIGMA",
+    name: "Figma",
     class: "bg-[#003159] text-white",
     icon: Figma,
   },
@@ -160,54 +160,56 @@ const TAGS = {
   },
 }
 
-const PROJECTS = [
+interface Project {
+  title: string
+  description: string
+  link?: string
+  github?: string
+  image?: string
+  alt?: string
+  tags: (typeof TAGS)[keyof typeof TAGS][]
+}
+
+const PROJECTS: Project[] = [
   {
-    title: "Mockup  SMF Credito - Una plataforma virtual para gestionar creditos y tarejetas bancarias en Panama",
+    title: "Sistema de punto de venta para comercios",
     description:
-      "Illustrator, Photoshop, Figma",
-    link: "https://www.figma.com/file/vzpPkyJBRUehgLjSycpavc/CMF---Web-APP?type=design&node-id=2657-37114&mode=design",
-    image: "/projects/figma.png",
-    tags: [TAGS.FIGMA, TAGS.Illustrator, TAGS.Photoshop],
+      "Proyecto personal. Desarrollé un POS de escritorio con Electron, Next.js y Node.js. Cada venta o devolución actualiza las existencias en SQLite y deja un registro del movimiento por producto. La interfaz de caja incluye lectura de códigos de barras, carrito y cobro.",
+    tags: [TAGS.NEXT, TAGS.REACT, TAGS.Typescript, TAGS.STORYBOOK, TAGS.SQL],
   },
   {
-    title: "Foodi app - Una plataforma virtual para gestionar ventas y facturas en tiempo real",
+    title: "Unimarc y Alvi: comercio electrónico",
     description:
-      "Usando React, React Native, JavaScript,  Node, Express, Graphql, Jest, Storybook, Typescript, npm, Principios SOLID",
-    link: "https://app-foodi-store.vercel.app",
-    github: "https://github.com/Jesus123780/front-admin-store",
-    image: "/projects/foodii.png",
-    tags: [TAGS.NEXT, TAGS.Digitalocean,  TAGS.REACT_Native, TAGS.REACT, TAGS.STORYBOOK, TAGS.FIGMA, TAGS.AWS, TAGS.Illustrator, TAGS.Android, TAGS.Expo],
-  },
-  {
-    title: "unimarc.cl - Ecommerce Microfrontend con JavaScript y TypeScript usando React & ReactNative  & Flutter & Android SDK ",
-    description:
-      "Plataforma Ecommerce. Más de 3 millón de compras en un mes. Creada desde cero con React Native y Flutter, React y module.css, storybook, react Native, React Query, Storybook, Docker, Transpile Module",
-    link: "https://www.unimarc.cl/",
-    image: "/projects/alvi.png",
-    tags: [TAGS.Android, TAGS.Digitalocean, TAGS.Expo, TAGS.Flutter, TAGS.Javascript, TAGS.Typescript, TAGS.REACT_Native, TAGS.REACT_QUERY, TAGS.FIGMA],
-  },
-  {
-    title: "unimarc.cl - Ecommerce Microfrontend con JavaScript y TypeScript usando React & ReactNative  & Flutter & Android SDK ",
-    description:
-      "Plataforma Ecommerce. Más de 3 millón de compras en un mes. Creada desde cero con React Native y Flutter, React y module.css, storybook, react Native, React Query, Storybook, Docker, Transpile Module",
+      "Trabajé en estas plataformas de comercio electrónico de Chile con Amaris Consulting, en componentes reutilizables e integración de microfrontends.",
     link: "https://www.unimarc.cl/",
     image: "/projects/unimarc.png",
-    tags: [TAGS.Android, TAGS.Digitalocean, TAGS.Expo, TAGS.Flutter, TAGS.Javascript, TAGS.Typescript, TAGS.REACT_Native, TAGS.REACT_QUERY, TAGS.FIGMA],
+    alt: "Pantallas de la aplicación de Unimarc",
+    tags: [TAGS.REACT, TAGS.Typescript, TAGS.STORYBOOK, TAGS.REACT_QUERY],
   },
   {
-    title: "MIli Inversionista - usando React & ReactNative  & Flutter & Android SDK & Expo  & Expo web ",
+    title: "Mili: gestión de créditos y cobranzas",
     description:
-      "Mili es el Software de Gestión de Créditos y Cobranzas innovadora dirigida a empresas del sector crediticio que les permite personalizar y adaptar completamente su experiencia a sus necesidades especificas.",
+      "Software para empresas del sector crediticio que les permite adaptar la gestión de créditos y cobranzas a sus necesidades.",
     link: "https://mili.com.co/",
     image: "/projects/mili.png",
-    tags: [TAGS.Android,TAGS.Expo, TAGS.Flutter, TAGS.Javascript, TAGS.Typescript, TAGS.REACT_Native, TAGS.Illustrator, TAGS.AWS, TAGS.AdobeXD ],
+    alt: "Captura de pantalla de Mili",
+    tags: [TAGS.Javascript, TAGS.Typescript],
+  },
+  {
+    title: "CMF Crédito: prototipo de banca digital",
+    description:
+      "Prototipo en Figma de una plataforma para gestionar créditos y tarjetas bancarias en Panamá.",
+    link: "https://www.figma.com/file/vzpPkyJBRUehgLjSycpavc/CMF---Web-APP?type=design&node-id=2657-37114&mode=design",
+    image: "/projects/figma.png",
+    alt: "Prototipo de CMF Crédito en Figma",
+    tags: [TAGS.FIGMA, TAGS.Illustrator, TAGS.Photoshop],
   },
 ]
 ---
 
 <div class="flex flex-col gap-y-16">
   {
-    PROJECTS.map(({ image, title, description, tags, link, github }) => (
+    PROJECTS.map(({ image, alt, title, description, tags, link, github }) => (
       <article>
         <h3 class="text-2xl font-semibold text-yellow-800 dark:text-yellow-200 mb-2">
           {title}
@@ -226,12 +228,14 @@ const PROJECTS = [
             </li>
           ))}
         </ul>
-        <img
-          loading="lazy"
-          class="rounded shadow-2xl shadow-white/10 aspect-video"
-          src={image}
-          alt={`Captura de pantalla del proyecto ${image}`}
-        />
+        {image && (
+          <img
+            loading="lazy"
+            class="rounded shadow-2xl shadow-white/10 aspect-video object-contain w-full"
+            src={image}
+            alt={alt ?? ""}
+          />
+        )}
         <footer class="flex gap-x-4 items-end justify-start mt-4">
           {github && (
             <LinkButton href={github}>
@@ -239,7 +243,7 @@ const PROJECTS = [
               Ver código fuente
             </LinkButton>
           )}
-          <LinkButton href={link}>
+          {link && <LinkButton href={link}>
             <svg
               width="24"
               height="24"
@@ -264,7 +268,7 @@ const PROJECTS = [
               </>
             </svg>
             Ir al sitio web
-          </LinkButton>
+          </LinkButton>}
         </footer>
       </article>
     ))

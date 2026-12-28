@@ -27,7 +27,6 @@ const { description, title } = Astro.props;
 
   <body
     class="relative text-black dark:text-white"
-    style="background-image: radial-gradient(ellipse at 50% -20%, rgba(120, 119, 198, 0.3), rgba(255, 255, 255, 0.9));"
   >
     <Header />
     <slot />
@@ -43,6 +42,7 @@ const { description, title } = Astro.props;
     }
 
     body {
+      background-image: radial-gradient(ellipse at 50% -20%, rgba(120, 119, 198, 0.3), rgba(255, 255, 255, 0.9));
       color: rgba(17, 17, 17, 0.9);
       display: flex;
       flex-direction: column;
@@ -58,6 +58,8 @@ const { description, title } = Astro.props;
 
     @media (prefers-color-scheme: dark) {
       body {
+        background-color: rgb(17, 17, 27);
+        background-image: radial-gradient(ellipse at 50% -20%, rgba(120, 119, 198, 0.3), rgba(17, 17, 27, 0.9));
         color: rgba(255, 255, 255, 0.9);
       }
     }

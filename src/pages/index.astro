@@ -12,25 +12,26 @@ import MailIcon from "@/components/icons/Mail.astro"
 import ProfileCheck from "@/components/icons/ProfileCheck.astro"
 import Projects from "@/components/Projects.astro"
 import SectionContainer from "@/components/SectionContainer.astro"
+import Skills from "@/components/Skills.astro"
 import SocialPill from "@/components/SocialPill.astro"
 ---
 
 <Layout
-  title="Porfolio de jesus - Desarrollador y Programador Web con 5 años de experiencia"
-  description="Contrata a jesus para crear tu aplicación web o móvil. Desarrollador Web y Creador de Contenido. Especializado en crear aplicaciones únicas."
+  title="Jesús Juvinao | Desarrollador de software Full Stack"
+  description="Desarrollador de software Full Stack en Bogotá, Colombia. React, Next.js, Node.js, TypeScript y Go, con experiencia en fintech y pagos digitales."
 >
   <main class="px-4">
     <SectionContainer class="py-44 pb-32">
       <img
         class="rounded-full size-12 mb-4"
         src="/profile.jpeg"
-        alt="jesus photo"
-        style="object-fit: contain;"
+        alt="Foto de Jesús Juvinao"
+        style="object-fit: cover;"
       />
       <h1
-        class="text-gray-900 dark:text-white text-3xl md:text-4xl lg:text-5xl font-bold flex flex-row gap-x-4 pb-6 lg:pb-10"
+        class="text-gray-900 dark:text-white text-3xl md:text-4xl lg:text-5xl font-bold flex flex-row flex-wrap items-center gap-4 pb-6 lg:pb-10"
       >
-        Hey, soy Jesus Juvinao <a
+        Hola, soy Jesús Juvinao <a
           href="https://www.linkedin.com/in/jesus-david-juvinao-perez-8a9352174/"
           target="_blank"
           rel="noopener"
@@ -42,17 +43,13 @@ import SocialPill from "@/components/SocialPill.astro"
       <h2
         class="text-xl lg:text-2xl text-balance max-w-[700px] text-black dark:text-white"
       >
-        <span>+5 años de experiencia.</span><span
-          class="text-yellow-800 dark:text-yellow-200"
-        >
-          Desarrollador Android & Web Full Stack</span
-        >
-        .<span class="text-red-800 dark:text-red-200">
-          De Colombia</span
-        >.
+        <span class="text-yellow-800 dark:text-yellow-200"
+          >Desarrollador de software Full Stack</span
+        > en <span class="text-red-800 dark:text-red-200">Bogotá, Colombia</span>.
+        Trabajo con React, Next.js, Node.js, TypeScript y Go, con experiencia en
         <span class="text-sky-800 dark:text-sky-200"
-          >Especializado en crear aplicaciones únicas.</span
-        >
+          >fintech y pagos digitales</span
+        >.
       </h2>
 
       <nav class="flex gap-4 mt-8 flex-wrap">
@@ -67,6 +64,14 @@ import SocialPill from "@/components/SocialPill.astro"
         <SocialPill href="mailto:juvinaojesusd@gmail.com">
           <MailIcon class="size-4 md:size-6" />
           juvinaojesusd@gmail.com
+        </SocialPill>
+        <SocialPill href="/cv/es/">
+          <ProfileCheck class="size-4 md:size-6" />
+          Ver CV
+        </SocialPill>
+        <SocialPill href="/cv/en/" hreflang="en">
+          <ProfileCheck class="size-4 md:size-6" />
+          CV in English
         </SocialPill>
       </nav>
     </SectionContainer>
@@ -91,12 +96,22 @@ import SocialPill from "@/components/SocialPill.astro"
       <Projects />
     </SectionContainer>
 
+    <SectionContainer id="competencias">
+      <h2
+        class="text-3xl font-semibold mb-6 flex gap-x-3 items-center text-black/80 dark:text-white/80"
+      >
+        <CodeIcon class="size-7" />
+        Competencias técnicas
+      </h2>
+      <Skills />
+    </SectionContainer>
+
     <SectionContainer id="sobre-mi">
       <h2
         class="text-3xl font-semibold mb-6 flex gap-x-3 items-center text-black/80 dark:text-white/80"
       >
         <ProfileCheck class="size-7" />
-        Sobre mi
+        Sobre mí
       </h2>
       <AboutMe />
     </SectionContainer>
